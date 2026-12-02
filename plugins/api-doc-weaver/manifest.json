@@ -1,0 +1,23 @@
+{
+  "id": "api-doc-weaver",
+  "name": "API Doc Weaver",
+  "version": "1.1.0",
+  "summary": "從 REST / GraphQL 路由與型別定義自動編織清晰的 OpenAPI 3.1 與 Markdown 文件。",
+  "description": "API Doc Weaver 掃描專案中的後端路由、Controller 與 DTO 型別定義，自動補齊端點摘要、請求參數表格、錯誤碼對照表與 curl / fetch 呼叫範例，確保程式碼與 API 文件隨時保持同步。",
+  "type": "skill",
+  "category": "docs",
+  "author": {
+    "name": "Mina Chen",
+    "github": "minachen"
+  },
+  "license": "Apache-2.0",
+  "compatibility": ["Claude Code", "Cursor", "Antigravity"],
+  "tags": ["openapi", "documentation", "rest-api", "markdown"],
+  "install": {
+    "command": "npx agenthub add api-doc-weaver",
+    "manual": "複製 plugins/api-doc-weaver/SKILL.md 至專案技能目錄。"
+  },
+  "repository": "https://github.com/littletuttleLee/agenthub-marketplace",
+  "updatedAt": "2026-11-20",
+  "featured": false
+}

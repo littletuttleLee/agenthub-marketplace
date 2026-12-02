@@ -1,0 +1,264 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "AgentHub Market",
+  "description": "Git-based AI Agent / Plugin / Skill Marketplace Registry",
+  "generatedAt": "2026-12-02T06:31:11.690Z",
+  "stats": {
+    "total": 6,
+    "categories": 6,
+    "types": 4
+  },
+  "facets": {
+    "categories": [
+      "coding",
+      "data",
+      "devops",
+      "docs",
+      "productivity",
+      "testing"
+    ],
+    "types": [
+      "mcp",
+      "plugin",
+      "skill",
+      "workflow"
+    ],
+    "compatibilities": [
+      "Antigravity",
+      "CLI",
+      "Claude Code",
+      "Cursor",
+      "VS Code"
+    ]
+  },
+  "items": [
+    {
+      "id": "code-review-pro",
+      "name": "Code Review Pro",
+      "version": "1.4.0",
+      "summary": "系統化審查 Pull Request，精準偵測安全漏洞、效能瓶頸與邊界條件缺陷。",
+      "description": "Code Review Pro 是一套結構化的程式碼審查技能，能依嚴重程度（Critical / Warning / Suggestion）分類回報問題，涵蓋注入攻擊防範、非同步競態條件、記憶體洩漏與可維護性重構建議，並直接附上可直接套用的修正範例。",
+      "type": "skill",
+      "category": "coding",
+      "author": {
+        "name": "AgentHub Core",
+        "github": "agenthub-core"
+      },
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Cursor",
+        "Antigravity",
+        "VS Code"
+      ],
+      "tags": [
+        "code-review",
+        "security",
+        "refactoring",
+        "pull-request"
+      ],
+      "install": {
+        "command": "npx agenthub add code-review-pro",
+        "manual": "複製 plugins/code-review-pro/SKILL.md 至專案的 .agents/skills/code-review-pro/ 目錄。"
+      },
+      "repository": "https://github.com/littletuttleLee/agenthub-marketplace",
+      "updatedAt": "2026-11-28",
+      "featured": true,
+      "paths": {
+        "manifest": "plugins/code-review-pro/manifest.json",
+        "skill": "plugins/code-review-pro/SKILL.md"
+      },
+      "skillMarkdown": "---\nname: code-review-pro\ndescription: 系統化審查程式碼變更，聚焦安全性、效能與可維護性。\n---\n\n# Code Review Pro\n\n## 適用時機\n\n- 準備合併 Pull Request 前的深度品質檢查\n- 審查涉及身分驗證、資料庫查詢或外部輸入的核心模組\n\n## 審查維度\n\n1. **安全性（Security）**：檢查 SQL/Command Injection、XSS、權限繞過、機密資訊外洩。\n2. **正確性與邊界條件（Correctness）**：空值處理、非同步競態條件、錯誤吞沒與資源釋放。\n3. **效能（Performance）**：N+1 查詢、不必要的重複計算、大型資料串流處理。\n4. **可維護性（Maintainability）**：函式職責單一性、命名清晰度與測試覆蓋缺口。\n\n## 輸出格式\n\n```markdown\n### [Critical] 檔案路徑:行號 — 問題摘要\n- **風險說明**：簡要指出可能造成的影響\n- **建議修正**：提供最小可行的修補程式碼\n```\n"
+    },
+    {
+      "id": "git-commit-craft",
+      "name": "Git Commit Craft",
+      "version": "1.2.1",
+      "summary": "根據 staged diff 自動生成符合 Conventional Commits 規範的提交訊息與發布紀錄。",
+      "description": "Git Commit Craft 會分析當前 Git 暫存區的變更內容，自動判斷變更類型（feat、fix、refactor、docs、chore 等）與影響範圍（scope），產出精簡、語意明確且相容於語意化版本發布工具的 Commit Message 與 Changelog 條目。",
+      "type": "workflow",
+      "category": "devops",
+      "author": {
+        "name": "Lin Wei",
+        "github": "linwei-dev"
+      },
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Cursor",
+        "Antigravity",
+        "CLI"
+      ],
+      "tags": [
+        "git",
+        "conventional-commits",
+        "changelog",
+        "release"
+      ],
+      "install": {
+        "command": "npx agenthub add git-commit-craft",
+        "manual": "將 plugins/git-commit-craft/SKILL.md 放入 .agents/workflows/ 目錄即可使用。"
+      },
+      "repository": "https://github.com/littletuttleLee/agenthub-marketplace",
+      "updatedAt": "2026-11-25",
+      "featured": true,
+      "paths": {
+        "manifest": "plugins/git-commit-craft/manifest.json",
+        "skill": "plugins/git-commit-craft/SKILL.md"
+      },
+      "skillMarkdown": "---\nname: git-commit-craft\ndescription: 依據 git diff 自動產生符合 Conventional Commits 規範的提交訊息。\n---\n\n# Git Commit Craft\n\n## 執行步驟\n\n1. 讀取 `git diff --staged` 變更摘要。\n2. 若同時包含多項無關修改，建議拆分為獨立的原子提交（Atomic Commits）。\n3. 依據變更性質選擇前綴：`feat`、`fix`、`refactor`、`perf`、`docs`、`test`、`chore`。\n4. 產生標題（不超過 72 字元）與條列式變更動機說明。\n\n## 輸出範例\n\n```text\nfeat(registry): add semantic version validation for plugin manifests\n\n- Enforce strict SemVer regex in scripts/validate.mjs\n- Add negative unit tests for malformed version strings\n```\n"
+    },
+    {
+      "id": "sql-query-optimizer",
+      "name": "SQL Query Optimizer",
+      "version": "2.0.0",
+      "summary": "解析 PostgreSQL / MySQL 執行計畫，提供複合索引設計與慢查詢重寫方案。",
+      "description": "SQL Query Optimizer 專注於診斷全表掃描、索引失效、排序溢出與子查詢瓶頸。貼上 SQL 與 EXPLAIN ANALYZE 輸出後，立即產出具體的索引建立 DDL、查詢重寫前後對比以及預估效能改善重點。",
+      "type": "plugin",
+      "category": "data",
+      "author": {
+        "name": "Kenji Sato",
+        "github": "kenjisato"
+      },
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Cursor",
+        "VS Code",
+        "CLI"
+      ],
+      "tags": [
+        "sql",
+        "postgresql",
+        "mysql",
+        "performance",
+        "indexing"
+      ],
+      "install": {
+        "command": "npx agenthub add sql-query-optimizer",
+        "manual": "下載 plugins/sql-query-optimizer/ 並於設定檔中啟用該外掛。"
+      },
+      "repository": "https://github.com/littletuttleLee/agenthub-marketplace",
+      "updatedAt": "2026-11-29",
+      "featured": true,
+      "paths": {
+        "manifest": "plugins/sql-query-optimizer/manifest.json",
+        "skill": "plugins/sql-query-optimizer/SKILL.md"
+      },
+      "skillMarkdown": "---\nname: sql-query-optimizer\ndescription: 分析 SQL 查詢與 EXPLAIN ANALYZE 執行計畫，提出索引與查詢重寫建議。\n---\n\n# SQL Query Optimizer\n\n## 診斷流程\n\n1. 辨識目標資料庫引擎（PostgreSQL / MySQL / SQLite）。\n2. 檢查 `Seq Scan`、`Using filesort`、`Using temporary` 與高估計列數節點。\n3. 確認 `WHERE`、`JOIN` 與 `ORDER BY` 欄位是否可透過複合索引（Composite Index）覆蓋。\n4. 提出非破壞性重寫方案（例如以 `EXISTS` 取代高基數 `IN`、避免在索引欄位上呼叫函式）。\n\n## 輸出結構\n\n- **瓶頸定位**：指出最耗時的執行計畫節點\n- **建議索引**：提供 `CREATE INDEX CONCURRENTLY` 語句\n- **重寫查詢**：附上等價且更有效率的 SQL\n"
+    },
+    {
+      "id": "api-doc-weaver",
+      "name": "API Doc Weaver",
+      "version": "1.1.0",
+      "summary": "從 REST / GraphQL 路由與型別定義自動編織清晰的 OpenAPI 3.1 與 Markdown 文件。",
+      "description": "API Doc Weaver 掃描專案中的後端路由、Controller 與 DTO 型別定義，自動補齊端點摘要、請求參數表格、錯誤碼對照表與 curl / fetch 呼叫範例，確保程式碼與 API 文件隨時保持同步。",
+      "type": "skill",
+      "category": "docs",
+      "author": {
+        "name": "Mina Chen",
+        "github": "minachen"
+      },
+      "license": "Apache-2.0",
+      "compatibility": [
+        "Claude Code",
+        "Cursor",
+        "Antigravity"
+      ],
+      "tags": [
+        "openapi",
+        "documentation",
+        "rest-api",
+        "markdown"
+      ],
+      "install": {
+        "command": "npx agenthub add api-doc-weaver",
+        "manual": "複製 plugins/api-doc-weaver/SKILL.md 至專案技能目錄。"
+      },
+      "repository": "https://github.com/littletuttleLee/agenthub-marketplace",
+      "updatedAt": "2026-11-20",
+      "featured": false,
+      "paths": {
+        "manifest": "plugins/api-doc-weaver/manifest.json",
+        "skill": "plugins/api-doc-weaver/SKILL.md"
+      },
+      "skillMarkdown": "---\nname: api-doc-weaver\ndescription: 從後端路由與型別定義自動生成 OpenAPI 與 Markdown API 文件。\n---\n\n# API Doc Weaver\n\n## 適用時機\n\n- 新增或修改後端 API 端點後需要同步更新對外文件\n- 將既有未文件化的服務整理為標準 OpenAPI 3.1 YAML\n\n## 產出規範\n\n1. 列出 HTTP Method、路徑、驗證需求與 Rate Limit。\n2. 以表格完整標註 Path / Query / Body 參數型別、必填狀態與預設值。\n3. 提供至少一組成功回應（2xx）與常見錯誤回應（400 / 401 / 404）的 JSON 範例。\n4. 附上可直接執行的 `curl` 範例指令。\n"
+    },
+    {
+      "id": "mcp-github-triage",
+      "name": "MCP GitHub Triage",
+      "version": "1.3.0",
+      "summary": "透過 Model Context Protocol 自動分類 GitHub Issues、偵測重複回報並建議標籤。",
+      "description": "MCP GitHub Triage 結合 GitHub API 與語意比對規則，在收到新 Issue 時自動判讀為 Bug、Feature Request 或 Question，搜尋相似歷史議題，並產生禮貌且資訊完整的初次檢傷回覆草稿。",
+      "type": "mcp",
+      "category": "productivity",
+      "author": {
+        "name": "Hao-Yu Wu",
+        "github": "haoyuwu"
+      },
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "CLI"
+      ],
+      "tags": [
+        "mcp",
+        "github",
+        "issues",
+        "triage",
+        "automation"
+      ],
+      "install": {
+        "command": "npx agenthub add mcp-github-triage",
+        "manual": "於 MCP 設定檔中註冊 github-triage 伺服器並設定唯讀 GITHUB_TOKEN。"
+      },
+      "repository": "https://github.com/littletuttleLee/agenthub-marketplace",
+      "updatedAt": "2026-12-01",
+      "featured": false,
+      "paths": {
+        "manifest": "plugins/mcp-github-triage/manifest.json",
+        "skill": "plugins/mcp-github-triage/SKILL.md"
+      },
+      "skillMarkdown": "---\nname: mcp-github-triage\ndescription: 透過 MCP 自動檢傷分類 GitHub Issues 並偵測重複議題。\n---\n\n# MCP GitHub Triage\n\n## 功能清單\n\n- `triage_issue`：讀取指定 Issue 標題與內容，推薦合適的 `labels`（如 `bug`、`enhancement`、`needs-repro`）。\n- `find_duplicates`：比對近 90 天內開啟與已關閉的 Issues，列出潛在重複連結。\n- `draft_reply`：若缺少重現步驟或版本資訊，自動草擬友善的資訊補充清單。\n\n## 安全建議\n\n- 建議僅授予 `issues:read` 權限於草稿模式；若啟用自動貼標籤，請將權限限縮在單一 Repository。\n"
+    },
+    {
+      "id": "test-coverage-guard",
+      "name": "Test Coverage Guard",
+      "version": "1.0.3",
+      "summary": "針對變更檔案自動識別未覆蓋分支，補齊高價值單元測試與邊界條件斷言。",
+      "description": "Test Coverage Guard 會在開發者完成功能實作後，分析受影響的函式與條件分支，依據專案既有的測試框架（Vitest、Jest、Node Test Runner、Pytest）自動產生獨立、穩定且不依賴外部網路的單元測試。",
+      "type": "workflow",
+      "category": "testing",
+      "author": {
+        "name": "AgentHub Core",
+        "github": "agenthub-core"
+      },
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Cursor",
+        "Antigravity"
+      ],
+      "tags": [
+        "testing",
+        "unit-test",
+        "coverage",
+        "qa"
+      ],
+      "install": {
+        "command": "npx agenthub add test-coverage-guard",
+        "manual": "將 plugins/test-coverage-guard/SKILL.md 加入專案的 workflows 目錄。"
+      },
+      "repository": "https://github.com/littletuttleLee/agenthub-marketplace",
+      "updatedAt": "2026-11-18",
+      "featured": false,
+      "paths": {
+        "manifest": "plugins/test-coverage-guard/manifest.json",
+        "skill": "plugins/test-coverage-guard/SKILL.md"
+      },
+      "skillMarkdown": "---\nname: test-coverage-guard\ndescription: 針對變更程式碼自動補齊單元測試與邊界條件檢查。\n---\n\n# Test Coverage Guard\n\n## 測試設計原則\n\n1. **優先測試行為而非實作細節**：避免過度 mock 內部私有函式。\n2. **涵蓋三類情境**：正常路徑（Happy Path）、邊界值（空值、極大/極小值）、錯誤與例外處理。\n3. **確保可重現性**：固定時間、亂數種子與檔案系統暫存目錄，避免 flaky tests。\n4. **執行驗證**：新增測試後必須實際執行測試指令，確認所有斷言全數通過。\n"
+    }
+  ]
+}

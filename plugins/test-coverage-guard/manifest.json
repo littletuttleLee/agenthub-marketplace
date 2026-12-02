@@ -1,0 +1,23 @@
+{
+  "id": "test-coverage-guard",
+  "name": "Test Coverage Guard",
+  "version": "1.0.3",
+  "summary": "針對變更檔案自動識別未覆蓋分支，補齊高價值單元測試與邊界條件斷言。",
+  "description": "Test Coverage Guard 會在開發者完成功能實作後，分析受影響的函式與條件分支，依據專案既有的測試框架（Vitest、Jest、Node Test Runner、Pytest）自動產生獨立、穩定且不依賴外部網路的單元測試。",
+  "type": "workflow",
+  "category": "testing",
+  "author": {
+    "name": "AgentHub Core",
+    "github": "agenthub-core"
+  },
+  "license": "MIT",
+  "compatibility": ["Claude Code", "Cursor", "Antigravity"],
+  "tags": ["testing", "unit-test", "coverage", "qa"],
+  "install": {
+    "command": "npx agenthub add test-coverage-guard",
+    "manual": "將 plugins/test-coverage-guard/SKILL.md 加入專案的 workflows 目錄。"
+  },
+  "repository": "https://github.com/littletuttleLee/agenthub-marketplace",
+  "updatedAt": "2026-11-18",
+  "featured": false
+}

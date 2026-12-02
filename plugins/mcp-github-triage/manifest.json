@@ -1,0 +1,23 @@
+{
+  "id": "mcp-github-triage",
+  "name": "MCP GitHub Triage",
+  "version": "1.3.0",
+  "summary": "透過 Model Context Protocol 自動分類 GitHub Issues、偵測重複回報並建議標籤。",
+  "description": "MCP GitHub Triage 結合 GitHub API 與語意比對規則，在收到新 Issue 時自動判讀為 Bug、Feature Request 或 Question，搜尋相似歷史議題，並產生禮貌且資訊完整的初次檢傷回覆草稿。",
+  "type": "mcp",
+  "category": "productivity",
+  "author": {
+    "name": "Hao-Yu Wu",
+    "github": "haoyuwu"
+  },
+  "license": "MIT",
+  "compatibility": ["Claude Code", "Antigravity", "Cursor", "CLI"],
+  "tags": ["mcp", "github", "issues", "triage", "automation"],
+  "install": {
+    "command": "npx agenthub add mcp-github-triage",
+    "manual": "於 MCP 設定檔中註冊 github-triage 伺服器並設定唯讀 GITHUB_TOKEN。"
+  },
+  "repository": "https://github.com/littletuttleLee/agenthub-marketplace",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

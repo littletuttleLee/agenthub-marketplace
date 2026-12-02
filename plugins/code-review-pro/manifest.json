@@ -1,0 +1,23 @@
+{
+  "id": "code-review-pro",
+  "name": "Code Review Pro",
+  "version": "1.4.0",
+  "summary": "系統化審查 Pull Request，精準偵測安全漏洞、效能瓶頸與邊界條件缺陷。",
+  "description": "Code Review Pro 是一套結構化的程式碼審查技能，能依嚴重程度（Critical / Warning / Suggestion）分類回報問題，涵蓋注入攻擊防範、非同步競態條件、記憶體洩漏與可維護性重構建議，並直接附上可直接套用的修正範例。",
+  "type": "skill",
+  "category": "coding",
+  "author": {
+    "name": "AgentHub Core",
+    "github": "agenthub-core"
+  },
+  "license": "MIT",
+  "compatibility": ["Claude Code", "Cursor", "Antigravity", "VS Code"],
+  "tags": ["code-review", "security", "refactoring", "pull-request"],
+  "install": {
+    "command": "npx agenthub add code-review-pro",
+    "manual": "複製 plugins/code-review-pro/SKILL.md 至專案的 .agents/skills/code-review-pro/ 目錄。"
+  },
+  "repository": "https://github.com/littletuttleLee/agenthub-marketplace",
+  "updatedAt": "2026-11-28",
+  "featured": true
+}

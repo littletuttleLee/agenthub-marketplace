@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentHub Market — Git-based AI Agent / Plugin / Skill 市集</title>
+  <meta
+    name="description"
+    content="探索、驗證並安裝開源 AI Agent Skills、Plugins、MCP Servers 與 Workflows。完全由 Git 與自動化 CI 驅動的開放式市集。"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="AgentHub Market 首頁">
+        <span class="brand-mark" aria-hidden="true">AH</span>
+        <span class="brand-text">
+          <strong>AgentHub</strong>
+          <span>Market</span>
+        </span>
+      </a>
+
+      <nav class="header-actions" aria-label="主要操作">
+        <a
+          id="registry-json-link"
+          class="btn btn-ghost"
+          href="./data/marketplace.json"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          JSON 索引
+        </a>
+        <a
+          id="submit-plugin-link"
+          class="btn btn-primary"
+          href="https://github.com/littletuttleLee/agenthub-marketplace/blob/main/CONTRIBUTING.md"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          透過 PR 投稿
+        </a>
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="切換深淺色主題"
+          title="切換深淺色主題"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>探索可信賴的 AI Agent 技能與外掛</h1>
+          <p class="hero-subtitle">
+            以 Git 為單一真相來源的開放市集。每一個 Skill、Plugin、MCP 與 Workflow 皆經由 JSON Schema 驗證與自動化測試，支援一鍵複製安裝指令。
+          </p>
+        </div>
+
+        <dl class="hero-stats" aria-label="市集統計">
+          <div class="stat-item">
+            <dt>收錄套件</dt>
+            <dd id="stat-total">—</dd>
+          </div>
+          <div class="stat-item">
+            <dt>應用分類</dt>
+            <dd id="stat-categories">—</dd>
+          </div>
+          <div class="stat-item">
+            <dt>支援平台</dt>
+            <dd id="stat-compat">—</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="controls-bar" aria-label="搜尋與篩選">
+      <div class="container">
+        <div class="controls-row">
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <label class="sr-only" for="search-input">搜尋套件</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="搜尋名稱、標籤、作者或用途..."
+              autocomplete="off"
+            />
+            <kbd class="shortcut-hint" aria-hidden="true">/</kbd>
+          </div>
+
+          <div class="select-group">
+            <label class="sr-only" for="category-select">分類</label>
+            <select id="category-select" aria-label="依分類篩選">
+              <option value="all">所有分類</option>
+            </select>
+
+            <label class="sr-only" for="compat-select">相容平台</label>
+            <select id="compat-select" aria-label="依相容平台篩選">
+              <option value="all">所有平台</option>
+            </select>
+
+            <label class="sr-only" for="sort-select">排序方式</label>
+            <select id="sort-select" aria-label="排序方式">
+              <option value="featured">推薦優先</option>
+              <option value="updated">最新更新</option>
+              <option value="name">名稱 A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="type-tabs-row">
+          <div id="type-tabs" class="type-tabs" role="tablist" aria-label="套件類型">
+            <button class="type-tab active" type="button" role="tab" aria-selected="true" data-type="all">全部</button>
+            <button class="type-tab" type="button" role="tab" aria-selected="false" data-type="skill">Skill</button>
+            <button class="type-tab" type="button" role="tab" aria-selected="false" data-type="plugin">Plugin</button>
+            <button class="type-tab" type="button" role="tab" aria-selected="false" data-type="mcp">MCP</button>
+            <button class="type-tab" type="button" role="tab" aria-selected="false" data-type="workflow">Workflow</button>
+          </div>
+          <p id="result-count" class="result-count" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section" aria-label="套件清單">
+      <div class="container">
+        <div id="catalog-grid" class="catalog-grid"></div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <h2>找不到符合條件的套件</h2>
+          <p>嘗試調整搜尋關鍵字或清除篩選條件。</p>
+          <button id="reset-filters-btn" class="btn btn-ghost" type="button">重設所有篩選</button>
+        </div>
+
+        <div id="error-state" class="empty-state" hidden>
+          <h2>無法載入市集索引</h2>
+          <p id="error-message">請確認已執行 <code>npm run build</code> 並透過靜態伺服器開啟頁面。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>AgentHub Market · Git-based Open Marketplace</p>
+      <p id="generated-at" class="footer-meta"></p>
+    </div>
+  </footer>
+
+  <dialog id="detail-modal" class="detail-modal" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <header class="modal-header">
+        <div>
+          <div class="modal-badges" id="modal-badges"></div>
+          <h2 id="modal-title"></h2>
+          <p id="modal-meta" class="modal-meta"></p>
+        </div>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="關閉視窗">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="modal-body">
+        <p id="modal-description" class="modal-description"></p>
+
+        <section class="install-box" aria-label="安裝方式">
+          <div class="install-header">
+            <span class="section-label">快速安裝指令</span>
+            <button id="modal-copy-btn" class="btn btn-sm btn-primary" type="button">複製指令</button>
+          </div>
+          <pre class="install-code"><code id="modal-install-cmd"></code></pre>
+          <p id="modal-install-manual" class="install-manual"></p>
+        </section>
+
+        <div class="modal-info-grid">
+          <div>
+            <span class="section-label">相容平台</span>
+            <div id="modal-compat" class="chip-list"></div>
+          </div>
+          <div>
+            <span class="section-label">標籤</span>
+            <div id="modal-tags" class="chip-list"></div>
+          </div>
+        </div>
+
+        <section class="skill-preview" aria-label="SKILL.md 說明文件">
+          <div class="skill-preview-header">
+            <span class="section-label">SKILL.md 預覽</span>
+            <span id="modal-skill-path" class="mono-muted"></span>
+          </div>
+          <div id="modal-skill-body" class="markdown-body"></div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

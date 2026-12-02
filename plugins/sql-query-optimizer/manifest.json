@@ -1,0 +1,23 @@
+{
+  "id": "sql-query-optimizer",
+  "name": "SQL Query Optimizer",
+  "version": "2.0.0",
+  "summary": "解析 PostgreSQL / MySQL 執行計畫，提供複合索引設計與慢查詢重寫方案。",
+  "description": "SQL Query Optimizer 專注於診斷全表掃描、索引失效、排序溢出與子查詢瓶頸。貼上 SQL 與 EXPLAIN ANALYZE 輸出後，立即產出具體的索引建立 DDL、查詢重寫前後對比以及預估效能改善重點。",
+  "type": "plugin",
+  "category": "data",
+  "author": {
+    "name": "Kenji Sato",
+    "github": "kenjisato"
+  },
+  "license": "MIT",
+  "compatibility": ["Claude Code", "Cursor", "VS Code", "CLI"],
+  "tags": ["sql", "postgresql", "mysql", "performance", "indexing"],
+  "install": {
+    "command": "npx agenthub add sql-query-optimizer",
+    "manual": "下載 plugins/sql-query-optimizer/ 並於設定檔中啟用該外掛。"
+  },
+  "repository": "https://github.com/littletuttleLee/agenthub-marketplace",
+  "updatedAt": "2026-11-29",
+  "featured": true
+}
